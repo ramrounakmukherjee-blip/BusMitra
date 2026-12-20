@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="Aerial view of a Kolkata transit corridor">
+  <defs>
+    <linearGradient id="s4-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#EDF2F6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#s4-bg)"/>
+
+  <!-- central park, kept open for the logo overlay -->
+  <ellipse cx="960" cy="545" rx="380" ry="225" fill="#E9F5EC"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="10" opacity=".85">
+    <path d="M640 560 C 780 520 860 470 960 470 S 1200 520 1280 570"/>
+    <path d="M720 660 C 840 610 1080 610 1200 650"/>
+  </g>
+
+  <!-- avenues -->
+  <g>
+    <path d="M-60 900 C 380 820 680 720 1040 655 S 1720 520 1980 430" fill="none" stroke="#E2E8F0" stroke-width="92"/>
+    <path d="M-60 900 C 380 820 680 720 1040 655 S 1720 520 1980 430" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-dasharray="28 28" opacity=".9"/>
+    <path d="M330 -60 C 400 260 540 410 780 515 S 1420 760 1520 1140" fill="none" stroke="#E2E8F0" stroke-width="64"/>
+    <path d="M330 -60 C 400 260 540 410 780 515 S 1420 760 1520 1140" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-dasharray="22 22" opacity=".9"/>
+  </g>
+
+  <!-- elevated metro viaduct -->
+  <g>
+    <line x1="80" y1="330" x2="1860" y2="150" stroke="#D7DFE8" stroke-width="54"/>
+    <line x1="80" y1="330" x2="1860" y2="150" stroke="#F4F7FA" stroke-width="40"/>
+    <line x1="80" y1="330" x2="1860" y2="150" stroke="#E2E8F0" stroke-width="4"/>
+    <g fill="#CBD5E1">
+      <rect x="292" y="290" width="16" height="52" rx="4"/>
+      <rect x="512" y="268" width="16" height="52" rx="4"/>
+      <rect x="732" y="246" width="16" height="52" rx="4"/>
+      <rect x="952" y="224" width="16" height="52" rx="4"/>
+      <rect x="1172" y="202" width="16" height="52" rx="4"/>
+      <rect x="1392" y="180" width="16" height="52" rx="4"/>
+      <rect x="1612" y="158" width="16" height="52" rx="4"/>
+      <rect x="1832" y="136" width="16" height="52" rx="4"/>
+    </g>
+    <!-- metro train -->
+    <g transform="rotate(-5.8 1190 215)">
+      <rect x="1100" y="204" width="88" height="22" rx="8" fill="#FFFFFF" stroke="#D7DFE8" stroke-width="2"/>
+      <rect x="1100" y="216" width="88" height="8" fill="#059669"/>
+      <rect x="1194" y="204" width="88" height="22" rx="8" fill="#FFFFFF" stroke="#D7DFE8" stroke-width="2"/>
+      <rect x="1194" y="216" width="88" height="8" fill="#059669"/>
+      <rect x="1288" y="204" width="88" height="22" rx="8" fill="#FFFFFF" stroke="#D7DFE8" stroke-width="2"/>
+      <rect x="1288" y="216" width="88" height="8" fill="#059669"/>
+    </g>
+  </g>
+
+  <!-- city blocks -->
+  <g fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2">
+    <rect x="90" y="60" width="150" height="190" rx="10"/>
+    <rect x="260" y="120" width="110" height="130" rx="10"/>
+    <rect x="150" y="600" width="130" height="150" rx="10"/>
+    <rect x="1560" y="40" width="170" height="220" rx="10"/>
+    <rect x="1750" y="100" width="130" height="160" rx="10"/>
+    <rect x="1640" y="800" width="160" height="220" rx="10"/>
+    <rect x="1830" y="720" width="110" height="300" rx="10"/>
+    <rect x="120" y="830" width="140" height="200" rx="10"/>
+  </g>
+  <g fill="#E2E8F0" opacity=".8">
+    <rect x="440" y="80" width="90" height="120" rx="8"/>
+    <rect x="1470" y="640" width="100" height="140" rx="8"/>
+    <rect x="300" y="790" width="90" height="110" rx="8"/>
+  </g>
+  <g stroke="#EDF2F7" stroke-width="3">
+    <line x1="120" y1="80" x2="120" y2="230"/>
+    <line x1="160" y1="80" x2="160" y2="230"/>
+    <line x1="200" y1="80" x2="200" y2="230"/>
+    <line x1="1590" y1="60" x2="1590" y2="240"/>
+    <line x1="1630" y1="60" x2="1630" y2="240"/>
+    <line x1="1670" y1="60" x2="1670" y2="240"/>
+    <line x1="1670" y1="820" x2="1670" y2="1000"/>
+    <line x1="1710" y1="820" x2="1710" y2="1000"/>
+    <line x1="1750" y1="820" x2="1750" y2="1000"/>
+  </g>
+
+  <!-- trees -->
+  <g fill="#A7F3D0">
+    <circle cx="640" cy="470" r="16"/><circle cx="700" cy="430" r="12"/>
+    <circle cx="1230" cy="640" r="16"/><circle cx="1180" cy="690" r="12"/>
+    <circle cx="820" cy="740" r="14"/><circle cx="480" cy="700" r="14"/>
+    <circle cx="1420" cy="560" r="14"/><circle cx="1340" cy="600" r="12"/>
+  </g>
+  <g fill="#6EE7B7">
+    <circle cx="660" cy="500" r="12"/><circle cx="1250" cy="610" r="12"/>
+    <circle cx="790" cy="700" r="10"/><circle cx="1440" cy="530" r="10"/>
+  </g>
+
+  <!-- buses -->
+  <g>
+    <g transform="rotate(-9 560 764)">
+      <rect x="534" y="752" width="52" height="20" rx="6" fill="#FFFFFF" stroke="#D7DFE8" stroke-width="2"/>
+      <rect x="534" y="762" width="52" height="7" fill="#059669"/>
+      <circle cx="546" cy="773" r="3" fill="#0F172A"/>
+      <circle cx="574" cy="773" r="3" fill="#0F172A"/>
+    </g>
+    <g transform="rotate(-7 980 664)">
+      <rect x="954" y="652" width="52" height="20" rx="6" fill="#FFFFFF" stroke="#D7DFE8" stroke-width="2"/>
+      <rect x="954" y="662" width="52" height="7" fill="#059669"/>
+      <circle cx="966" cy="673" r="3" fill="#0F172A"/>
+      <circle cx="994" cy="673" r="3" fill="#0F172A"/>
+    </g>
+    <g transform="rotate(-10 700 553)">
+      <rect x="674" y="541" width="52" height="20" rx="6" fill="#FFFFFF" stroke="#D7DFE8" stroke-width="2"/>
+      <rect x="674" y="551" width="52" height="7" fill="#059669"/>
+      <circle cx="686" cy="562" r="3" fill="#0F172A"/>
+      <circle cx="714" cy="562" r="3" fill="#0F172A"/>
+    </g>
+  </g>
+</svg>

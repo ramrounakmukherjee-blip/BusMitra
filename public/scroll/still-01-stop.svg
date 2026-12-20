@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="Morning bus stop in Kolkata">
+  <defs>
+    <linearGradient id="s1-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#EDF2F6"/>
+    </linearGradient>
+    <linearGradient id="s1-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9F1F0"/>
+      <stop offset="1" stop-color="#D6E5E2"/>
+    </linearGradient>
+    <clipPath id="s1-bus"><rect x="1400" y="596" width="560" height="232" rx="28"/></clipPath>
+    <g id="s1-person">
+      <circle cx="0" cy="-62" r="13"/>
+      <rect x="-15" y="-47" width="30" height="52" rx="13"/>
+      <rect x="-11" y="3" width="9" height="46" rx="4"/>
+      <rect x="2" y="3" width="9" height="46" rx="4"/>
+    </g>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#s1-bg)"/>
+
+  <!-- distant skyline -->
+  <g fill="#E2E8F0">
+    <rect x="70" y="340" width="150" height="480" rx="10"/>
+    <rect x="250" y="430" width="110" height="390" rx="10"/>
+    <rect x="1700" y="310" width="170" height="510" rx="10"/>
+    <rect x="1560" y="470" width="110" height="350" rx="10"/>
+  </g>
+  <g stroke="#CBD5E1" stroke-width="2" opacity=".55">
+    <line x1="110" y1="366" x2="110" y2="800"/>
+    <line x1="150" y1="366" x2="150" y2="800"/>
+    <line x1="190" y1="366" x2="190" y2="800"/>
+    <line x1="1740" y1="336" x2="1740" y2="800"/>
+    <line x1="1785" y1="336" x2="1785" y2="800"/>
+    <line x1="1830" y1="336" x2="1830" y2="800"/>
+  </g>
+
+  <!-- ground -->
+  <rect y="820" width="1920" height="260" fill="#ECF1F5"/>
+  <rect y="820" width="1920" height="4" fill="#DFE7EE"/>
+  <rect y="872" width="1920" height="56" fill="#E5ECF2"/>
+  <line x1="0" y1="972" x2="1920" y2="972" stroke="#DFE7EE" stroke-width="3"/>
+
+  <!-- long morning shadows -->
+  <g fill="#0F172A" opacity=".05">
+    <path d="M430 812 L1080 812 L1370 900 L610 900 Z"/>
+    <path d="M1360 812 L1900 812 L1900 902 L1190 902 Z"/>
+  </g>
+
+  <!-- metro entrance -->
+  <g>
+    <ellipse cx="736" cy="808" rx="320" ry="26" fill="#0F172A" opacity=".06"/>
+    <rect x="430" y="332" width="620" height="44" rx="14" fill="#334155"/>
+    <rect x="452" y="376" width="568" height="380" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+    <rect x="456" y="380" width="560" height="76" fill="url(#s1-glass)"/>
+    <g stroke="#E2E8F0" stroke-width="2">
+      <line x1="594" y1="380" x2="594" y2="752"/>
+      <line x1="736" y1="380" x2="736" y2="752"/>
+      <line x1="878" y1="380" x2="878" y2="752"/>
+      <line x1="452" y1="508" x2="1020" y2="508"/>
+    </g>
+    <rect x="676" y="544" width="120" height="212" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+    <line x1="736" y1="544" x2="736" y2="756" stroke="#CBD5E1" stroke-width="2"/>
+    <circle cx="736" cy="454" r="40" fill="#059669"/>
+    <g fill="#FFFFFF">
+      <rect x="715" y="436" width="42" height="28" rx="7"/>
+      <circle cx="725" cy="466" r="4"/>
+      <circle cx="747" cy="466" r="4"/>
+    </g>
+    <g fill="#059669">
+      <rect x="721" y="442" width="11" height="9" rx="2"/>
+      <rect x="740" y="442" width="11" height="9" rx="2"/>
+    </g>
+    <rect x="668" y="756" width="136" height="10" fill="#CBD5E1"/>
+    <rect x="656" y="766" width="160" height="10" fill="#D8E0E8"/>
+  </g>
+
+  <!-- tree -->
+  <g>
+    <ellipse cx="398" cy="806" rx="90" ry="14" fill="#0F172A" opacity=".05"/>
+    <rect x="390" y="690" width="16" height="118" rx="6" fill="#C9BDB1"/>
+    <circle cx="398" cy="650" r="58" fill="#A7F3D0"/>
+    <circle cx="356" cy="682" r="42" fill="#6EE7B7"/>
+    <circle cx="440" cy="684" r="40" fill="#6EE7B7"/>
+    <circle cx="398" cy="676" r="30" fill="#059669" opacity=".85"/>
+  </g>
+
+  <!-- shelter -->
+  <g>
+    <ellipse cx="1204" cy="812" rx="220" ry="20" fill="#0F172A" opacity=".05"/>
+    <rect x="1034" y="548" width="340" height="14" rx="7" fill="#334155"/>
+    <rect x="1052" y="562" width="8" height="252" fill="#475569"/>
+    <rect x="1350" y="562" width="8" height="252" fill="#475569"/>
+    <rect x="1070" y="580" width="264" height="212" rx="4" fill="url(#s1-glass)" opacity=".6"/>
+    <rect x="1070" y="580" width="264" height="212" rx="4" fill="none" stroke="#E2E8F0" stroke-width="2"/>
+    <rect x="1120" y="698" width="180" height="10" rx="5" fill="#94A3B8"/>
+    <rect x="1132" y="708" width="8" height="62" fill="#94A3B8"/>
+    <rect x="1288" y="708" width="8" height="62" fill="#94A3B8"/>
+  </g>
+
+  <!-- bus -->
+  <g>
+    <ellipse cx="1680" cy="838" rx="320" ry="24" fill="#0F172A" opacity=".08"/>
+    <rect x="1400" y="596" width="560" height="232" rx="28" fill="#FFFFFF" stroke="#D7DFE8" stroke-width="3"/>
+    <g clip-path="url(#s1-bus)">
+      <rect x="1400" y="700" width="560" height="62" fill="#059669"/>
+      <rect x="1424" y="620" width="470" height="62" rx="10" fill="#D8E7E4" stroke="#BFD3CF" stroke-width="2"/>
+      <g stroke="#BFD3CF" stroke-width="3">
+        <line x1="1504" y1="622" x2="1504" y2="680"/>
+        <line x1="1584" y1="622" x2="1584" y2="680"/>
+        <line x1="1664" y1="622" x2="1664" y2="680"/>
+        <line x1="1744" y1="622" x2="1744" y2="680"/>
+        <line x1="1824" y1="622" x2="1824" y2="680"/>
+      </g>
+      <rect x="1420" y="700" width="58" height="128" rx="6" fill="#E7EEF3"/>
+      <rect x="1560" y="716" width="330" height="30" rx="8" fill="#FFFFFF" opacity=".55"/>
+    </g>
+    <circle cx="1520" cy="832" r="38" fill="#0F172A"/>
+    <circle cx="1520" cy="832" r="16" fill="#64748B"/>
+    <circle cx="1830" cy="832" r="38" fill="#0F172A"/>
+    <circle cx="1830" cy="832" r="16" fill="#64748B"/>
+    <rect x="1620" y="584" width="120" height="14" rx="7" fill="#D7DFE8"/>
+  </g>
+
+  <!-- commuters -->
+  <g fill="#64748B"><use href="#s1-person" x="690" y="832"/></g>
+  <g fill="#334155"><use href="#s1-person" x="950" y="814"/></g>
+  <g fill="#475569"><use href="#s1-person" x="1002" y="820"/></g>
+  <g fill="#64748B"><use href="#s1-person" x="1180" y="810"/></g>
+  <g fill="#059669"><use href="#s1-person" x="1246" y="818"/></g>
+</svg>
