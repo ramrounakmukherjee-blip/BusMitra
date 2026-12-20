@@ -220,13 +220,14 @@ function Dashboard() {
           <div className="ml-auto flex items-center gap-2">
             <Preferences />
             <AuthAccess />
-            <span className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold text-slate-600 sm:inline-flex"><MapPin size={11} className="text-emerald-600" /> Kolkata · কলকাতা</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />Live demo</span>
+            <span className="hidden items-center gap-1.5 rounded border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold text-slate-600 sm:inline-flex"><MapPin size={11} className="text-livery-600" /> Kolkata · কলকাতা</span>
+            <span className="inline-flex items-center gap-1.5 rounded border border-slate-200 bg-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wide text-slate-600"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />Live demo</span>
           </div>
         </header>
+        <div className="livery-stripe h-1 shrink-0" aria-hidden />
         <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-slate-200 bg-white px-2 py-1.5 md:hidden">
           {NAV.map(({ id, icon: Icon, labelKey }) => (
-            <button key={id} onClick={() => setView(id)} className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[10px] font-bold transition ${view === id ? "bg-emerald-600 text-white" : "text-slate-500 hover:bg-slate-100"}`}>
+            <button key={id} onClick={() => setView(id)} className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[10px] font-bold transition ${view === id ? "bg-livery-600 text-white" : "text-slate-500 hover:bg-slate-100"}`}>
               <Icon size={12} /> {t(labelKey)}
             </button>
           ))}

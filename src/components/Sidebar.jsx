@@ -7,16 +7,18 @@ import {
   WifiOff,
   Github,
 } from "lucide-react";
+import { useT } from "../lib/preferences";
 
 const NAV = [
-  { id: "planner", label: "Journey Planner", icon: MapPin, hint: "Plan & compare" },
-  { id: "map", label: "Live Map", icon: Bus, hint: "Fleet tracking" },
-  { id: "analytics", label: "Analytics", icon: BarChart3, hint: "Ops & punctuality" },
-  { id: "assistant", label: "AI Assistant", icon: Sparkles, hint: "English · हिन्दी · বাংলা" },
-  { id: "tickets", label: "My Tickets", icon: Ticket, hint: "Book & validate" },
+  { id: "planner", label: "Journey Planner", labelKey: "journeyPlanner", icon: MapPin, hint: "Plan & compare", hintKey: "planCompare" },
+  { id: "map", label: "Live Map", labelKey: "liveMap", icon: Bus, hint: "Fleet tracking", hintKey: "fleetTracking" },
+  { id: "analytics", label: "Analytics", labelKey: "analytics", icon: BarChart3, hint: "Ops & punctuality", hintKey: "opsPunctuality" },
+  { id: "assistant", label: "AI Assistant", labelKey: "assistant", icon: Sparkles, hint: "English · हिन्दी · বাংলা", hintKey: "assistantSubtitle" },
+  { id: "tickets", label: "My Tickets", labelKey: "tickets", icon: Ticket, hint: "Book & validate", hintKey: "bookValidate" },
 ];
 
 export default function Sidebar({ view, onChange, ticketCount = 0 }) {
+  const t = useT();
   return (
     <aside className="hidden w-64 shrink-0 flex-col bg-livery-800 text-white md:flex">
       <div className="px-5 pb-4 pt-5">
@@ -39,7 +41,7 @@ export default function Sidebar({ view, onChange, ticketCount = 0 }) {
       </div>
 
       <nav className="flex-1 space-y-0.5 px-2.5">
-        {NAV.map(({ id, label, icon: Icon, hint }) => {
+        {NAV.map(({ id, label, labelKey, icon: Icon, hint, hintKey }) => {
           const active = view === id;
           return (
             <button
@@ -62,7 +64,7 @@ export default function Sidebar({ view, onChange, ticketCount = 0 }) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1.5 text-[12.5px] font-semibold leading-tight">
-                  {label}
+                  {labelKey ? t(labelKey) : label}
                   {id === "tickets" && ticketCount > 0 ? (
                     <span
                       className={`rounded px-1.5 text-[10px] font-bold ${
@@ -78,7 +80,7 @@ export default function Sidebar({ view, onChange, ticketCount = 0 }) {
                     active ? "text-livery-500" : "text-livery-300"
                   }`}
                 >
-                  {hint}
+                  {hintKey ? t(hintKey) : hint}
                 </span>
               </span>
             </button>
