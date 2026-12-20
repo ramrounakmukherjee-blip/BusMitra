@@ -25,14 +25,13 @@ that must match the 16:9 clips exactly, so 16:9 is the spec here.
 
 | # | Prompt file | Save as | Status |
 |---|---|---|---|
-| 1 | `prompts/still-01-stop.txt` | `out/still-01-stop.png` | placeholder SVG wired |
-| 2 | `prompts/still-02-ride.txt` | `out/still-02-ride.png` | placeholder SVG wired |
-| 3 | `prompts/still-03-control.txt` | `out/still-03-control.png` | placeholder SVG wired |
-| 4 | `prompts/still-04-city.txt` | `out/still-04-city.png` | placeholder SVG wired |
+| 1 | `prompts/still-01-stop.txt` | `out/still-01-stop.png` | rendered → `public/scroll/still-01-stop.jpg` |
+| 2 | `prompts/still-02-ride.txt` | `out/still-02-ride.png` | rendered → `public/scroll/still-02-ride.jpg` |
+| 3 | `prompts/still-03-control.txt` | `out/still-03-control.png` | rendered → `public/scroll/still-03-control.jpg` |
+| 4 | `prompts/still-04-city.txt` | `out/still-04-city.png` | rendered → `public/scroll/still-04-city.jpg` |
 
-Zero-credit placeholders: hand-coded vector scenes already live in
-`public/scroll/still-0N-*.svg` and are wired into the engine, so the film runs today.
-Drop real renders into `out/` and I swap them in.
+Real stills are wired (2688×1512, 16:9). The earlier hand-drawn placeholder SVGs
+are kept in `placeholders/`. Camera legs are still pending.
 
 Acceptance: no text/watermark; aspect ≈ 16:9; cohesive set (same palette/light across all four).
 

@@ -17,7 +17,7 @@ const CONFIG = {
     {
       id: "stop",
       label: "The Stop",
-      still: `${ASSET}/still-01-stop.svg`,
+      still: `${ASSET}/still-01-stop.jpg`,
       clip: `${ASSET}/vid/leg-01-stop.mp4`,
       accent: "#059669",
       scroll: 1.5,
@@ -30,7 +30,7 @@ const CONFIG = {
     {
       id: "ride",
       label: "The Ride",
-      still: `${ASSET}/still-02-ride.svg`,
+      still: `${ASSET}/still-02-ride.jpg`,
       clip: `${ASSET}/vid/leg-02-ride.mp4`,
       accent: "#059669",
       scroll: 1.2,
@@ -43,7 +43,7 @@ const CONFIG = {
     {
       id: "control",
       label: "Control Room",
-      still: `${ASSET}/still-03-control.svg`,
+      still: `${ASSET}/still-03-control.jpg`,
       clip: `${ASSET}/vid/leg-03-control.mp4`,
       accent: "#059669",
       scroll: 1.2,
@@ -55,7 +55,7 @@ const CONFIG = {
     {
       id: "city",
       label: "The City",
-      still: `${ASSET}/still-04-city.svg`,
+      still: `${ASSET}/still-04-city.jpg`,
       clip: `${ASSET}/vid/leg-04-city.mp4`,
       accent: "#059669",
       scroll: 1.8,
