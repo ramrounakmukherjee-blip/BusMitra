@@ -22,6 +22,7 @@ const CONFIG = {
       accent: "#059669",
       scroll: 1.5,
       linger: 0.35,
+      pan: "in",
       eyebrow: "BusMitra · Kolkata",
       title: "Your city, on time.",
       body: "Live arrivals, route planning and tickets for every bus in the city.",
@@ -35,6 +36,7 @@ const CONFIG = {
       accent: "#059669",
       scroll: 1.2,
       linger: 0.2,
+      pan: "left",
       eyebrow: "Plan & board",
       title: "From door to gate, in one flow.",
       body: "Plan the trip, scan the QR pass and board — no queue at the counter.",
@@ -47,6 +49,7 @@ const CONFIG = {
       clip: `${ASSET}/vid/leg-03-control.mp4`,
       accent: "#059669",
       scroll: 1.2,
+      pan: "right",
       eyebrow: "Live operations",
       title: "The network at a glance.",
       body: "Crowding, punctuality and route load in real time, with an assistant that answers in your language.",
@@ -60,6 +63,7 @@ const CONFIG = {
       accent: "#059669",
       scroll: 1.8,
       linger: 0.5,
+      pan: "out",
       eyebrow: "BusMitra",
       title: "One app for the whole city.",
       body: "Built for Kolkata commuters, conductors and everyone who keeps the buses moving.",
@@ -89,7 +93,10 @@ export default function ScrollFilm({ onEnter }) {
       onEnterRef.current?.();
     };
     host.addEventListener("click", onClick);
-    return () => host.removeEventListener("click", onClick);
+    return () => {
+      host.removeEventListener("click", onClick);
+      host.innerHTML = "";
+    };
   }, []);
 
   return <div ref={hostRef} id="top" />;

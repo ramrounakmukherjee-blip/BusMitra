@@ -87,7 +87,7 @@ function mountLetsScroll(container, config) {
   const SEGMENTS = [];
   SECTIONS.forEach((s, i) => {
     const dive = { kind: 'dive', si: i, clip: s.clip, clipM: s.clipMobile, still: s.still, stillM: s.stillMobile,
-                   accent: s.accent, w: s.scroll || DIVE_W, linger: s.linger || 0 };
+                   accent: s.accent, w: s.scroll || DIVE_W, linger: s.linger || 0, pan: s.pan };
     SEGMENTS.push(dive);
     s._seg = dive;
     // A connector is optional: if connectors[i] is falsy, the two dives simply
@@ -236,8 +236,20 @@ function mountLetsScroll(container, config) {
       s.el.style.opacity = op; s.visible = op > 0.001;
       s.el.style.zIndex = (i === ci) ? '120' : String(100 + Math.round(op * 10));
       if (!s.hasClip || !s.ready) {
-        const sc = reduce ? 1 : 1.03 + local * 0.14;
-        s.img.style.transform = `translateX(${stageX - 2}vw) scale(${sc.toFixed(3)})`;
+        // Still-only motion: Ken Burns pan/zoom per section (`pan`: in|out|left|right|up).
+        if (reduce) {
+          s.img.style.transform = `translateX(${stageX - 2}vw)`;
+        } else {
+          let sc = 1.03 + local * 0.14, px = 0, py = 0;
+          switch (s.pan) {
+            case 'in': sc = 1.02 + local * 0.14; break;
+            case 'out': sc = 1.16 - local * 0.14; break;
+            case 'left': sc = 1.12; px = 3 - local * 6; break;
+            case 'right': sc = 1.12; px = -3 + local * 6; break;
+            case 'up': sc = 1.1; py = 3 - local * 6; break;
+          }
+          s.img.style.transform = `translate(${(stageX - 2 + px).toFixed(2)}vw, ${py.toFixed(2)}%) scale(${sc.toFixed(3)})`;
+        }
       }
     }
 
