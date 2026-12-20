@@ -25,11 +25,12 @@ import {
   upcomingDepartures,
 } from "../lib/planner";
 import { CrowdBadge, RouteChip, SectionHeading } from "./ui";
+import { useT } from "../lib/preferences";
 
 const TABS = [
-  { id: "plan", label: "Plan your journey", icon: Search },
-  { id: "departures", label: "Live departures", icon: Radio },
-  { id: "timetable", label: "Find a timetable", icon: CalendarClock },
+  { id: "plan", label: "Plan your journey", labelKey: "planJourney", icon: Search },
+  { id: "departures", label: "Live departures", labelKey: "liveDepartures", icon: Radio },
+  { id: "timetable", label: "Find a timetable", labelKey: "timetable", icon: CalendarClock },
 ];
 
 function referenceDate(mode, time) {
@@ -42,6 +43,7 @@ function referenceDate(mode, time) {
 }
 
 export default function JourneyPlanner({ onOpenMap, onAskAI }) {
+  const t = useT();
   const [tab, setTab] = useState("plan");
   const [fromId, setFromId] = useState("ST-HWH");
   const [toId, setToId] = useState("ST-GRH");
@@ -82,10 +84,10 @@ export default function JourneyPlanner({ onOpenMap, onAskAI }) {
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-emerald-200">
-                <MapPin size={13} /> Plan your journey · {city.name}
+                <MapPin size={13} /> {t("planEyebrow")} · {city.name}, কলকাতা
               </div>
               <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight md:text-4xl">
-                Where to, today?
+                {t("whereToday")}
               </h1>
               <p className="mt-1 max-w-xl text-sm leading-relaxed text-emerald-100/80">
                 Bus, metro and feeder options with AI-ranked routes, live crowding and
@@ -93,14 +95,14 @@ export default function JourneyPlanner({ onOpenMap, onAskAI }) {
               </p>
             </div>
             <div className="hidden rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-[11px] backdrop-blur sm:block">
-              <div className="font-semibold text-emerald-100">Service window</div>
+              <div className="font-semibold text-emerald-100">{t("serviceWindow")}</div>
               <div className="text-lg font-bold leading-tight">05:30 – 23:15</div>
-              <div className="text-emerald-200/70">6 vehicles active</div>
+              <div className="text-emerald-200/70">6 {t("vehiclesActive")}</div>
             </div>
           </div>
 
           <div className="mt-5 inline-flex flex-wrap gap-1 rounded-xl bg-emerald-950/30 p-1">
-            {TABS.map(({ id, label, icon: Icon }) => (
+            {TABS.map(({ id, labelKey, icon: Icon }) => (
               <button
                 key={id}
                 onClick={() => setTab(id)}
@@ -110,7 +112,7 @@ export default function JourneyPlanner({ onOpenMap, onAskAI }) {
                     : "text-emerald-100 hover:bg-white/10"
                 }`}
               >
-                <Icon size={13} /> {label}
+                <Icon size={13} /> {t(labelKey)}
               </button>
             ))}
           </div>
@@ -132,9 +134,9 @@ export default function JourneyPlanner({ onOpenMap, onAskAI }) {
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <div className="inline-flex rounded-lg bg-white/10 p-0.5">
                   {[
-                    { id: "now", label: "Leave now" },
-                    { id: "at", label: "Leave at" },
-                    { id: "arrive", label: "Arrive by" },
+                    { id: "now", label: t("leaveNow") },
+                    { id: "at", label: t("leaveAt") },
+                    { id: "arrive", label: t("arriveBy") },
                   ].map((m) => (
                     <button
                       key={m.id}
@@ -159,7 +161,7 @@ export default function JourneyPlanner({ onOpenMap, onAskAI }) {
                   onClick={() => setRefresh((r) => r + 1)}
                   className="ml-auto inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-emerald-800 shadow-lg shadow-emerald-950/20 transition hover:bg-emerald-50 active:scale-[0.98]"
                 >
-                  <Navigation size={15} /> Get directions
+                  <Navigation size={15} /> {t("getDirections")}
                 </button>
               </div>
             </div>
@@ -171,11 +173,11 @@ export default function JourneyPlanner({ onOpenMap, onAskAI }) {
         <div className="space-y-3">
           <SectionHeading
             icon={RouteIcon}
-            eyebrow="Ranked results"
+            eyebrow={t("rankedResults")}
             title={`${results.length} route${results.length === 1 ? "" : "s"} · ${getStop(fromId).name} to ${getStop(toId).name}`}
             right={
               <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
-                Sorted by time · transfers · crowding
+                {t("sortedBy")}
               </span>
             }
           />
