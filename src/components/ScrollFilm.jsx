@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { mountLetsScroll } from "../lib/scrub-engine";
+import { getText } from "../lib/preferences";
 
 const ASSET = "/scroll";
 
@@ -74,7 +75,7 @@ const CONFIG = {
   connectors: [],
 };
 
-export default function ScrollFilm({ onEnter }) {
+export default function ScrollFilm({ onEnter, language = "en" }) {
   const hostRef = useRef(null);
   const onEnterRef = useRef(onEnter);
   onEnterRef.current = onEnter;
@@ -83,7 +84,20 @@ export default function ScrollFilm({ onEnter }) {
     const host = hostRef.current;
     if (!host) return;
 
-    mountLetsScroll(host, CONFIG);
+    const localized = {
+      ...CONFIG,
+      hint: getText(language, "scrollToRide"),
+      cta: { label: getText(language, "openApp"), href: "#enter-app" },
+      sections: CONFIG.sections.map((section, index) => ({
+        ...section,
+        label: getText(language, ["stop", "ride", "controlRoom", "theCity"][index]),
+        eyebrow: language === "en" ? section.eyebrow : ["BusMitra · Kolkata", "Plan & board", "Live operations", "BusMitra"][index],
+        title: getText(language, ["introTitle", "planBoard", "networkTitle", "cityTitle"][index]),
+        body: getText(language, ["introBody", "planBody", "networkBody", "cityBody"][index]),
+        cta: section.cta ? { primary: { label: getText(language, "openBusMitra"), href: "#enter-app" } } : undefined,
+      })),
+    };
+    mountLetsScroll(host, localized);
 
     // The engine renders plain anchors; intercept the ones that should open the app.
     const onClick = (e) => {
@@ -97,7 +111,7 @@ export default function ScrollFilm({ onEnter }) {
       host.removeEventListener("click", onClick);
       host.innerHTML = "";
     };
-  }, []);
+  }, [language]);
 
   return <div ref={hostRef} id="top" />;
 }
