@@ -11,6 +11,7 @@ Built for a 4-hour hackathon sprint. The frontend is fully offline-safe: it runs
 - **Operator Analytics** — KPI cards, punctuality donut, 7-day punctuality bars, AI-generated crowd summary, crowd hotspots and route load.
 - **AI Assistant** — grounded question answering over the transit dataset, quick prompts, and one-tap switching between English, हिन्दी and বাংলা. Uses `/api/ai` (Gemini / OpenAI) when a key is configured, otherwise a rule-based engine.
 - **Tickets** — instant QR pass generation, class and concession pricing, conductor-mode validation, live-trip share link. Cached in `localStorage`, mirrored to D1 when online.
+- **Accounts** — email/password registration and sign-in plus Google OAuth, with HttpOnly server sessions in Cloudflare D1. The account UI remains available before setup and explains which deployment bindings are missing.
 - **Live departures & timetable** tabs on the planner.
 
 ## Stack
@@ -27,7 +28,7 @@ npm run build      # production bundle in dist/
 npm run preview    # preview the built app
 ```
 
-No API keys are required for the demo.
+No API keys are required for the demo. `npm run dev` serves the frontend only; account endpoints run as Cloudflare Pages Functions. To test the auth API locally, configure the D1 binding in `wrangler.toml`, initialize the local D1 database, then run `npm run build` followed by `npx wrangler pages dev dist`. The sign-in dialog explains when these backend bindings are absent.
 
 ## Cloudflare deployment
 
@@ -35,6 +36,8 @@ No API keys are required for the demo.
 npx wrangler d1 create transit-db
 # copy the database_id into wrangler.toml
 npx wrangler d1 execute transit-db --remote --file=./schema.sql
+# For an existing database, apply only the additive authentication migration instead:
+# npx wrangler d1 execute transit-db --remote --file=./migrations/0001_auth.sql
 npm run build
 npx wrangler pages deploy dist
 ```
@@ -42,6 +45,7 @@ npx wrangler pages deploy dist
 Bindings in `wrangler.toml`:
 
 - `DB` → D1 database `transit-db`
+- `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` → Google OAuth web client (optional). Add them with `npx wrangler pages secret put GOOGLE_CLIENT_ID` and `npx wrangler pages secret put GOOGLE_CLIENT_SECRET`. Set the Google authorized redirect URI to `https://YOUR_DOMAIN/api/auth/google/callback` (and your local Pages dev origin when testing). Email/password accounts use D1 and require no provider secret.
 
 ### API routes
 
@@ -51,6 +55,12 @@ Bindings in `wrangler.toml`:
 | GET | `/api/tickets` | List the latest 20 tickets |
 | PATCH | `/api/tickets/:id` | Conductor validation → status `USED` |
 | POST | `/api/ai` | Optional LLM proxy (Gemini or OpenAI) |
+| POST | `/api/auth/register` | Create an email/password account |
+| POST | `/api/auth/login` | Start an email/password session |
+| POST | `/api/auth/logout` | Revoke the current session |
+| GET | `/api/auth/session` | Read the current account session |
+| GET | `/api/auth/google` | Start Google OAuth |
+| GET | `/api/auth/google/callback` | Validate Google identity and start a session |
 
 ### Optional AI keys
 
@@ -64,6 +74,8 @@ npx wrangler pages secret put AI_MODEL
 
 Without a key, `/api/ai` returns 501 and the app silently uses its local engine.
 
+Email passwords are PBKDF2-SHA-256 hashed; sessions are random, revocable tokens stored as hashes and sent in HttpOnly, SameSite=Lax cookies (Secure on HTTPS). Google OAuth uses state + PKCE and Google-verified identity claims. Configure the D1 database ID in `wrangler.toml` and apply the auth migration before enabling accounts. Email verification and password-reset delivery are not included yet; configure an email delivery provider before relying on email accounts for a public production launch.
+
 ## Project layout
 
 ```
@@ -71,9 +83,11 @@ src/
   data/transitData.js    simulated GTFS-lite dataset (stops, routes, fleet, reports)
   lib/planner.js         routing, crowding, fares, live simulation helpers
   lib/assistant.js       multilingual grounded assistant + offline fallback
+  lib/auth.jsx           session-aware account UI and API client
   lib/api.js             ticket persistence (D1 mirror + localStorage) and AI proxy client
   components/            Sidebar, JourneyPlanner, LiveMap, Analytics, AIAssistant, Tickets, ui
-functions/api/           Cloudflare Pages Functions (book, tickets, validate, ai)
+functions/api/           Cloudflare Pages Functions (book, tickets, validate, ai, auth)
+migrations/              additive D1 migrations for existing deployments
 schema.sql               D1 schema
 wrangler.toml            Pages + D1 bindings
 ```
