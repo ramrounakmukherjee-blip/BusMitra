@@ -25,7 +25,7 @@ export const routes = [
     id: "R1",
     code: "AC-12",
     name: "Esplanade ↔ Gariahat",
-    color: "#059669",
+    color: "#1d4f91",
     stopIds: ["ST-ESP", "ST-NEW", "ST-PRK", "ST-VIC", "ST-KAL", "ST-GRH"],
     frequencyMins: 8,
     fareBase: 12,

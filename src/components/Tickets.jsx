@@ -77,24 +77,24 @@ export default function Tickets() {
     <div className="mx-auto max-w-6xl space-y-5 p-4 md:p-7">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-livery-600">
             <TicketIcon size={13} /> Digital wallet
           </div>
-          <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-ink">
             My tickets
           </h1>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-ink-soft">
             QR passes stored on this device · validated by conductors in one tap
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-[11px] font-bold text-slate-700 shadow-sm">
-            <Wallet size={14} className="text-emerald-600" /> ₹245
+          <div className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-[11px] font-bold text-slate-700">
+            <Wallet size={14} className="text-livery-600" /> ₹245
             <span className="font-medium text-slate-400">wallet</span>
           </div>
           <button
             onClick={() => setBookingOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-[12px] font-bold text-white shadow-md shadow-emerald-600/25 transition hover:bg-emerald-700 active:scale-[0.98]"
+            className="inline-flex items-center gap-1.5 rounded-md bg-livery-600 px-4 py-2.5 text-[12px] font-bold text-white transition hover:bg-livery-700 active:scale-[0.98]"
           >
             <Plus size={14} /> Book ticket
           </button>
@@ -103,11 +103,11 @@ export default function Tickets() {
 
       <div className="grid grid-cols-3 gap-3">
         {[
-          { icon: TicketIcon, label: "Active passes", value: active, tone: "text-emerald-600 bg-emerald-50" },
-          { icon: Users, label: "Total rides", value: tickets.length, tone: "text-blue-600 bg-blue-50" },
-          { icon: Wallet, label: "Saved with passes", value: "₹86", tone: "text-amber-600 bg-amber-50" },
+          { icon: TicketIcon, label: "Active passes", value: active, tone: "text-livery-600 bg-livery-50" },
+          { icon: Users, label: "Total rides", value: tickets.length, tone: "text-teal-700 bg-teal-50" },
+          { icon: Wallet, label: "Saved with passes", value: "₹86", tone: "text-amber-700 bg-amber-50" },
         ].map(({ icon: Icon, label, value, tone }) => (
-          <div key={label} className="flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+          <div key={label} className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white p-3">
             <span className={`flex h-8 w-8 items-center justify-center rounded-xl ${tone}`}>
               <Icon size={15} />
             </span>
@@ -120,13 +120,13 @@ export default function Tickets() {
       </div>
 
       {tickets.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+        <div className="rounded-lg border border-dashed border-slate-300 bg-white p-12 text-center">
           <QrCode className="mx-auto text-slate-300" size={30} />
           <p className="mt-2 text-sm font-semibold text-slate-700">No tickets yet</p>
           <p className="mt-1 text-xs text-slate-500">Book your first QR pass to get started.</p>
           <button
             onClick={() => setBookingOpen(true)}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-[12px] font-bold text-white hover:bg-emerald-700"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-livery-600 px-4 py-2 text-[12px] font-bold text-white hover:bg-livery-700"
           >
             <Plus size={14} /> Book ticket
           </button>
@@ -152,7 +152,7 @@ export default function Tickets() {
       )}
 
       {toast && (
-        <div className="fade-up fixed bottom-5 left-1/2 z-[1300] -translate-x-1/2 rounded-xl bg-slate-900 px-4 py-2.5 text-[12px] font-semibold text-white shadow-2xl">
+        <div className="fade-up fixed bottom-5 left-1/2 z-[1300] -translate-x-1/2 rounded-md bg-ink px-4 py-2.5 text-[12px] font-semibold text-white shadow-2xl">
           {toast}
         </div>
       )}
@@ -179,8 +179,8 @@ function TicketCard({ ticket: t, onValidate, onShare }) {
 
   return (
     <article
-      className={`flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:shadow-md ${
-        t.status === "USED" ? "opacity-80" : ""
+      className={`flex flex-col rounded-lg border border-slate-200 bg-white p-4 transition hover:border-livery-300 ${
+        t.status === "USED" ? "opacity-75" : ""
       }`}
     >
       <div className="flex items-start justify-between gap-2">
@@ -215,17 +215,20 @@ function TicketCard({ ticket: t, onValidate, onShare }) {
           <CalendarDays size={10} /> {formatWhen(t.created_at)}
         </span>
         {t.concession && t.concession !== "None" && (
-          <span className="rounded bg-emerald-50 px-1.5 py-0.5 font-bold text-emerald-700">
+          <span className="rounded bg-livery-50 px-1.5 py-0.5 font-bold text-livery-700">
             {t.concession}
           </span>
         )}
       </div>
 
-      <div className="my-3 border-t border-dashed border-slate-200" />
+      <div className="relative my-3 border-t border-dashed border-slate-300">
+        <span className="absolute -left-[24px] -top-2 h-4 w-4 rounded-full bg-paper" />
+        <span className="absolute -right-[24px] -top-2 h-4 w-4 rounded-full bg-paper" />
+      </div>
 
       <div className="flex items-center gap-3">
         <div
-          className={`rounded-xl border border-slate-100 bg-white p-1.5 ${
+          className={`rounded-md border border-slate-100 bg-white p-1.5 ${
             t.status !== "ACTIVE" ? "opacity-40 grayscale" : ""
           }`}
         >
@@ -235,7 +238,7 @@ function TicketCard({ ticket: t, onValidate, onShare }) {
           <div className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
             Fare paid
           </div>
-          <div className="text-xl font-extrabold text-slate-900">₹{t.fare}</div>
+          <div className="text-xl font-extrabold tabular-nums text-ink">₹{t.fare}</div>
           <div className="truncate font-mono text-[9px] text-slate-400">{t.id}</div>
         </div>
       </div>
@@ -244,19 +247,19 @@ function TicketCard({ ticket: t, onValidate, onShare }) {
         {t.status === "ACTIVE" ? (
           <button
             onClick={() => onValidate(t.id)}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-[11px] font-bold text-white transition hover:bg-slate-800"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md bg-livery-600 px-3 py-2 text-[11px] font-bold text-white transition hover:bg-livery-700"
           >
             <ScanLine size={12} /> Validate (Conductor)
           </button>
         ) : (
-          <div className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-[11px] font-bold text-slate-400">
+          <div className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md bg-slate-100 px-3 py-2 text-[11px] font-bold text-slate-400">
             <BadgeCheck size={12} /> {t.status === "USED" ? "Validated" : t.status}
           </div>
         )}
         <button
           onClick={() => onShare(t)}
           aria-label="Copy live trip link"
-          className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-3 py-2 text-slate-600 transition hover:bg-slate-50"
+          className="inline-flex items-center justify-center rounded-md border border-slate-200 px-3 py-2 text-slate-600 transition hover:bg-slate-50"
         >
           <Share2 size={12} />
         </button>
@@ -315,26 +318,26 @@ function BookingModal({ onClose, onBooked }) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="fade-up max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white shadow-2xl">
+      <div className="fade-up max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white shadow-2xl">
         {booked ? (
           <div className="p-6 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-lg bg-livery-50 text-livery-700">
               <Check size={22} />
             </div>
-            <h3 className="mt-3 text-lg font-extrabold text-slate-900">Ticket booked!</h3>
+            <h3 className="mt-3 text-lg font-extrabold text-ink">Ticket booked!</h3>
             <p className="text-xs text-slate-500">
               {booked.origin} → {booked.destination} · {booked.route_code}
             </p>
-            <div className="mx-auto mt-4 w-fit rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+            <div className="mx-auto mt-4 w-fit rounded-lg border border-slate-200 bg-white p-3">
               <QRCodeSVG value={booked.qr_code_data} size={150} level="M" />
             </div>
-            <div className="mt-3 text-2xl font-extrabold text-slate-900">₹{booked.fare}</div>
+            <div className="mt-3 text-2xl font-extrabold tabular-nums text-ink">₹{booked.fare}</div>
             <div className="mt-0.5 font-mono text-[10px] text-slate-400">
               {booked.id} · show this QR to the conductor
             </div>
             <button
               onClick={onClose}
-              className="mt-5 w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-700"
+              className="mt-5 w-full rounded-md bg-livery-600 py-2.5 text-sm font-bold text-white transition hover:bg-livery-700"
             >
               Done
             </button>
@@ -343,10 +346,10 @@ function BookingModal({ onClose, onBooked }) {
           <>
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
               <div>
-                <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-livery-600">
                   <TicketIcon size={12} /> Instant QR pass
                 </div>
-                <h3 className="text-lg font-extrabold tracking-tight text-slate-900">
+                <h3 className="text-lg font-extrabold tracking-tight text-ink">
                   Book a ticket
                 </h3>
               </div>
@@ -365,7 +368,7 @@ function BookingModal({ onClose, onBooked }) {
                 <button
                   onClick={swap}
                   aria-label="Swap stops"
-                  className="mb-1 flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition hover:rotate-180 hover:border-emerald-300 hover:text-emerald-700"
+                  className="mb-1 flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition hover:rotate-180 hover:border-livery-300 hover:text-livery-700"
                 >
                   <ArrowUpDown size={13} />
                 </button>
@@ -448,9 +451,9 @@ function BookingModal({ onClose, onBooked }) {
                     <button
                       key={k.id}
                       onClick={() => setKlass(k.id)}
-                      className={`rounded-xl border px-2 py-2 text-[11px] font-bold transition ${
+                      className={`rounded-md border px-2 py-2 text-[11px] font-bold transition ${
                         klass === k.id
-                          ? "border-emerald-500 bg-emerald-50 text-emerald-800"
+                          ? "border-livery-500 bg-livery-50 text-livery-800"
                           : "border-slate-200 text-slate-600 hover:border-slate-300"
                       }`}
                     >
@@ -470,9 +473,9 @@ function BookingModal({ onClose, onBooked }) {
                     <button
                       key={c.id}
                       onClick={() => setConcession(c.id)}
-                      className={`flex-1 rounded-lg border px-2 py-1.5 text-[10px] font-bold transition ${
+                      className={`flex-1 rounded-md border px-2 py-1.5 text-[10px] font-bold transition ${
                         concession === c.id
-                          ? "border-emerald-500 bg-emerald-50 text-emerald-800"
+                          ? "border-livery-500 bg-livery-50 text-livery-800"
                           : "border-slate-200 text-slate-600 hover:border-slate-300"
                       }`}
                     >
@@ -513,14 +516,14 @@ function BookingModal({ onClose, onBooked }) {
                 )}
                 <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-2">
                   <span className="text-sm font-extrabold text-slate-900">Total payable</span>
-                  <span className="text-lg font-extrabold text-emerald-700">₹{fare}</span>
+                  <span className="text-lg font-extrabold tabular-nums text-livery-700">₹{fare}</span>
                 </div>
               </div>
 
               <button
                 onClick={submit}
                 disabled={submitting}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white shadow-md shadow-emerald-600/25 transition hover:bg-emerald-700 disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-1.5 rounded-md bg-livery-600 py-3 text-sm font-bold text-white transition hover:bg-livery-700 disabled:opacity-60"
               >
                 <QrCode size={15} />
                 {submitting ? "Generating pass…" : `Pay ₹${fare} & generate QR`}
@@ -551,7 +554,7 @@ function ModalStopSelect({ label, value, onChange }) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-[12px] font-semibold text-slate-800 outline-none focus:border-emerald-400"
+        className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2.5 py-2 text-[12px] font-semibold text-slate-800 outline-none focus:border-livery-400"
       >
         {stops.map((s) => (
           <option key={s.id} value={s.id}>

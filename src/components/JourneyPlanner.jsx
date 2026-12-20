@@ -25,12 +25,11 @@ import {
   upcomingDepartures,
 } from "../lib/planner";
 import { CrowdBadge, RouteChip, SectionHeading } from "./ui";
-import { useT } from "../lib/preferences";
 
 const TABS = [
-  { id: "plan", label: "Plan your journey", labelKey: "planJourney", icon: Search },
-  { id: "departures", label: "Live departures", labelKey: "liveDepartures", icon: Radio },
-  { id: "timetable", label: "Find a timetable", labelKey: "timetable", icon: CalendarClock },
+  { id: "plan", label: "Plan your journey", icon: Search },
+  { id: "departures", label: "Live departures", icon: Radio },
+  { id: "timetable", label: "Find a timetable", icon: CalendarClock },
 ];
 
 function referenceDate(mode, time) {
@@ -43,7 +42,6 @@ function referenceDate(mode, time) {
 }
 
 export default function JourneyPlanner({ onOpenMap, onAskAI }) {
-  const t = useT();
   const [tab, setTab] = useState("plan");
   const [fromId, setFromId] = useState("ST-HWH");
   const [toId, setToId] = useState("ST-GRH");
@@ -71,60 +69,53 @@ export default function JourneyPlanner({ onOpenMap, onAskAI }) {
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 p-4 md:p-7">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-emerald-950 p-5 text-white shadow-xl shadow-emerald-950/20 md:p-7">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-emerald-300/20 blur-3xl"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-24 left-1/3 h-60 w-60 rounded-full bg-teal-400/10 blur-3xl"
-        />
+      <section className="relative overflow-hidden rounded-xl bg-livery-700 p-5 text-white md:p-7">
+        <div className="livery-stripe absolute inset-x-0 top-0 h-1" aria-hidden />
         <div className="relative">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-emerald-200">
-                <MapPin size={13} /> {t("planEyebrow")} · {city.name}, কলকাতা
+              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-livery-200">
+                <MapPin size={13} /> Plan your journey · {city.name}
               </div>
               <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight md:text-4xl">
-                {t("whereToday")}
+                Where to, today?
               </h1>
-              <p className="mt-1 max-w-xl text-sm leading-relaxed text-emerald-100/80">
-                Bus, metro and feeder options with AI-ranked routes, live crowding and
+              <p className="mt-1 max-w-xl text-sm leading-relaxed text-livery-100/85">
+                Bus, metro and feeder options with ranked routes, live crowding and
                 zero-guess transfers.
               </p>
             </div>
-            <div className="hidden rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-[11px] backdrop-blur sm:block">
-              <div className="font-semibold text-emerald-100">{t("serviceWindow")}</div>
-              <div className="text-lg font-bold leading-tight">05:30 – 23:15</div>
-              <div className="text-emerald-200/70">6 {t("vehiclesActive")}</div>
+            <div className="hidden rounded-md border border-white/20 bg-livery-800/60 px-3.5 py-2.5 text-[11px] sm:block">
+              <div className="font-semibold uppercase tracking-wider text-livery-200">Service window</div>
+              <div className="font-mono text-lg font-bold leading-tight">05:30 – 23:15</div>
+              <div className="text-livery-200/80">6 vehicles active</div>
             </div>
           </div>
 
-          <div className="mt-5 inline-flex flex-wrap gap-1 rounded-xl bg-emerald-950/30 p-1">
-            {TABS.map(({ id, labelKey, icon: Icon }) => (
+          <div className="mt-5 inline-flex flex-wrap gap-1 rounded-lg bg-livery-900/60 p-1">
+            {TABS.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
                 onClick={() => setTab(id)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-bold transition md:text-xs ${
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[11px] font-bold transition md:text-xs ${
                   tab === id
-                    ? "bg-white text-emerald-800 shadow"
-                    : "text-emerald-100 hover:bg-white/10"
+                    ? "bg-white text-livery-700 shadow-sm"
+                    : "text-livery-100 hover:bg-white/10"
                 }`}
               >
-                <Icon size={13} /> {t(labelKey)}
+                <Icon size={13} /> {label}
               </button>
             ))}
           </div>
 
           {tab === "plan" && (
-            <div className="mt-4 rounded-2xl border border-white/15 bg-emerald-950/25 p-3 backdrop-blur">
+            <div className="mt-4 rounded-lg bg-white p-3 text-ink shadow-sm">
               <div className="grid gap-2 md:grid-cols-[1fr_auto_1fr] md:items-end">
                 <StopSelectDark label="From" icon={<MapPin size={11} />} value={fromId} onChange={changeFrom} />
                 <button
                   onClick={swap}
                   aria-label="Swap origin and destination"
-                  className="mx-auto flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:rotate-180 hover:bg-white/20"
+                  className="mx-auto flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-500 transition hover:rotate-180 hover:bg-slate-100 hover:text-livery-700"
                 >
                   <ArrowUpDown size={15} />
                 </button>
@@ -132,17 +123,17 @@ export default function JourneyPlanner({ onOpenMap, onAskAI }) {
               </div>
 
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <div className="inline-flex rounded-lg bg-white/10 p-0.5">
+                <div className="inline-flex rounded-md bg-slate-100 p-0.5">
                   {[
-                    { id: "now", label: t("leaveNow") },
-                    { id: "at", label: t("leaveAt") },
-                    { id: "arrive", label: t("arriveBy") },
+                    { id: "now", label: "Leave now" },
+                    { id: "at", label: "Leave at" },
+                    { id: "arrive", label: "Arrive by" },
                   ].map((m) => (
                     <button
                       key={m.id}
                       onClick={() => setWhenMode(m.id)}
-                      className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition ${
-                        whenMode === m.id ? "bg-white text-emerald-800" : "text-emerald-100 hover:bg-white/10"
+                      className={`rounded px-2.5 py-1 text-[11px] font-semibold transition ${
+                        whenMode === m.id ? "bg-white text-livery-700 shadow-sm" : "text-slate-500 hover:bg-white/70"
                       }`}
                     >
                       {m.label}
@@ -154,14 +145,14 @@ export default function JourneyPlanner({ onOpenMap, onAskAI }) {
                     type="time"
                     value={whenTime}
                     onChange={(e) => setWhenTime(e.target.value)}
-                    className="rounded-lg border border-white/15 bg-white/10 px-2 py-1 text-[11px] font-semibold text-white outline-none [color-scheme:dark]"
+                    className="rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-ink outline-none"
                   />
                 )}
                 <button
                   onClick={() => setRefresh((r) => r + 1)}
-                  className="ml-auto inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-emerald-800 shadow-lg shadow-emerald-950/20 transition hover:bg-emerald-50 active:scale-[0.98]"
+                  className="ml-auto inline-flex items-center gap-2 rounded-md bg-livery-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-livery-700 active:scale-[0.98]"
                 >
-                  <Navigation size={15} /> {t("getDirections")}
+                  <Navigation size={15} /> Get directions
                 </button>
               </div>
             </div>
@@ -173,11 +164,11 @@ export default function JourneyPlanner({ onOpenMap, onAskAI }) {
         <div className="space-y-3">
           <SectionHeading
             icon={RouteIcon}
-            eyebrow={t("rankedResults")}
+            eyebrow="Ranked results"
             title={`${results.length} route${results.length === 1 ? "" : "s"} · ${getStop(fromId).name} to ${getStop(toId).name}`}
             right={
               <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
-                {t("sortedBy")}
+                Sorted by time · transfers · crowding
               </span>
             }
           />
@@ -194,7 +185,7 @@ export default function JourneyPlanner({ onOpenMap, onAskAI }) {
             />
           ))}
           {!results.length && (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+            <div className="rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center">
               <RouteIcon className="mx-auto text-slate-300" size={28} />
               <p className="mt-2 text-sm font-semibold text-slate-700">
                 No connected route between these stops
@@ -216,13 +207,13 @@ export default function JourneyPlanner({ onOpenMap, onAskAI }) {
 function StopSelectDark({ label, icon, value, onChange }) {
   return (
     <label className="block">
-      <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-emerald-200/80">
+      <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-ink-soft">
         {icon} {label}
       </span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full rounded-xl border border-white/15 bg-emerald-950/40 px-3 py-2.5 text-sm font-semibold text-white outline-none transition focus:border-emerald-300/70 focus:ring-2 focus:ring-emerald-300/30"
+        className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-ink outline-none transition focus:border-livery-400 focus:ring-2 focus:ring-livery-500/15"
       >
         {stops.map((s) => (
           <option key={s.id} value={s.id} className="bg-white text-slate-900">
@@ -237,12 +228,12 @@ function StopSelectDark({ label, icon, value, onChange }) {
 function RouteCard({ journey, rank, fastest, fromName, toName, onOpenMap, onAskAI }) {
   const firstRoute = getRoute(journey.legs[0].routeId);
   return (
-    <article className="fade-up rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-200 hover:shadow-md md:p-5">
+    <article className="fade-up rounded-lg border border-slate-200 bg-white p-4 transition hover:border-livery-300 md:p-5">
       <div className="flex flex-col gap-4 sm:flex-row">
         <div
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold ${
+          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded font-mono text-sm font-extrabold ${
             rank === 1
-              ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30"
+              ? "bg-livery-600 text-white"
               : "bg-slate-100 text-slate-500"
           }`}
         >
@@ -264,8 +255,8 @@ function RouteCard({ journey, rank, fastest, fromName, toName, onOpenMap, onAskA
             </span>
             <CrowdBadge level={journey.crowdLevel} />
             {journey.recommended && (
-              <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
-                <Sparkles size={11} /> AI pick
+              <span className="inline-flex items-center gap-1 rounded border border-livery-600/25 bg-livery-50 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-livery-700">
+                <Sparkles size={10} /> AI pick
               </span>
             )}
           </div>
@@ -293,7 +284,7 @@ function RouteCard({ journey, rank, fastest, fromName, toName, onOpenMap, onAskA
           </div>
 
           {journey.recommended && (
-            <p className="mt-2 inline-flex items-start gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-[11px] font-medium text-emerald-800">
+            <p className="mt-2 inline-flex items-start gap-1.5 rounded bg-livery-50 px-2.5 py-1.5 text-[11px] font-medium text-livery-800">
               <Sparkles size={12} className="mt-0.5 shrink-0" />
               AI: {journeyRationale(journey, fastest)}.
             </p>
@@ -303,7 +294,7 @@ function RouteCard({ journey, rank, fastest, fromName, toName, onOpenMap, onAskA
         <div className="flex shrink-0 flex-row gap-2 sm:flex-col">
           <button
             onClick={() => onOpenMap(firstRoute.id)}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-[11px] font-bold text-slate-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 sm:flex-none"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border border-slate-200 px-3 py-2 text-[11px] font-bold text-slate-700 transition hover:border-livery-300 hover:bg-livery-50 hover:text-livery-700 sm:flex-none"
           >
             <MapIcon size={12} /> Map
           </button>
@@ -311,7 +302,7 @@ function RouteCard({ journey, rank, fastest, fromName, toName, onOpenMap, onAskA
             onClick={() =>
               onAskAI(`Explain the best route from ${fromName} to ${toName} with fewer transfers`)
             }
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-[11px] font-bold text-white shadow-sm shadow-emerald-600/30 transition hover:bg-emerald-700 sm:flex-none"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md bg-livery-600 px-3 py-2 text-[11px] font-bold text-white transition hover:bg-livery-700 sm:flex-none"
           >
             <Sparkles size={12} /> Ask AI
           </button>
@@ -326,7 +317,7 @@ function StopSelectLight({ value, onChange }) {
     <select
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 outline-none focus:border-emerald-400"
+      className="rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 outline-none focus:border-livery-400"
     >
       {stops.map((s) => (
         <option key={s.id} value={s.id}>
@@ -340,7 +331,7 @@ function StopSelectLight({ value, onChange }) {
 function DeparturesPanel({ stopId, onChangeStop }) {
   const departures = upcomingDepartures(stopId);
   return (
-    <div className="fade-up rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className="fade-up rounded-lg border border-slate-200 bg-white p-5">
       <SectionHeading
         icon={Radio}
         eyebrow="Live board"
@@ -361,7 +352,7 @@ function DeparturesPanel({ stopId, onChangeStop }) {
             </div>
             <CrowdBadge level={crowd.level} />
             <div className="w-16 text-right">
-              <div className="text-sm font-extrabold text-emerald-700">{nextIn} min</div>
+              <div className="font-mono text-sm font-extrabold text-livery-600">{nextIn} min</div>
               <div className="text-[10px] text-slate-400">next bus</div>
             </div>
           </div>
@@ -384,7 +375,7 @@ function TimetablePanel() {
 
   return (
     <div className="fade-up grid gap-4 lg:grid-cols-[1.15fr_1fr]">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="rounded-lg border border-slate-200 bg-white p-5">
         <SectionHeading
           icon={CalendarClock}
           eyebrow="Stop-by-stop"
@@ -393,7 +384,7 @@ function TimetablePanel() {
             <select
               value={routeId}
               onChange={(e) => setRouteId(e.target.value)}
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 outline-none focus:border-emerald-400"
+              className="rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 outline-none focus:border-livery-400"
             >
               {routes.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -420,11 +411,11 @@ function TimetablePanel() {
         </ol>
       </div>
 
-      <div className="flex flex-col rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-950 p-5 text-white shadow-lg">
+      <div className="flex flex-col rounded-lg bg-livery-700 p-5 text-white">
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full" style={{ background: route.color }} />
           <span className="text-sm font-bold">{route.code}</span>
-          <span className="text-[11px] text-emerald-200">{route.mode}</span>
+          <span className="text-[11px] text-livery-200">{route.mode}</span>
         </div>
         <h3 className="mt-1 text-2xl font-extrabold tracking-tight">{route.name}</h3>
         <div className="mt-4 grid grid-cols-2 gap-3 text-[11px]">
@@ -435,13 +426,13 @@ function TimetablePanel() {
           <Fact label="Crowd now" value={crowd.level} />
           <Fact label="Stops" value={`${route.stopIds.length}`} />
         </div>
-        <div className="mt-auto rounded-xl bg-white/10 p-3 text-[11px] leading-relaxed text-emerald-50">
+        <div className="mt-auto rounded-md bg-white/10 p-3 text-[11px] leading-relaxed text-livery-50">
           <span className="font-bold text-white">AI tip:</span>{" "}
           {crowd.level === "High"
             ? `This route is busy right now. Shift 30 minutes earlier or combine with a parallel feeder for a calmer ride.`
             : `Good time to ride ${route.code}. Transfers at Esplanade and Park Street are the smoothest in the network.`}
         </div>
-        <div className="mt-3 flex items-center gap-1.5 text-[10px] text-emerald-200/70">
+        <div className="mt-3 flex items-center gap-1.5 text-[10px] text-livery-200/80">
           <Clock size={11} /> Simulated schedule · demo GTFS data
         </div>
       </div>
@@ -451,8 +442,8 @@ function TimetablePanel() {
 
 function Fact({ label, value }) {
   return (
-    <div className="rounded-xl bg-white/10 px-3 py-2">
-      <div className="text-[9px] font-bold uppercase tracking-wider text-emerald-200/80">{label}</div>
+    <div className="rounded-md bg-white/10 px-3 py-2">
+      <div className="text-[9px] font-bold uppercase tracking-wider text-livery-200/80">{label}</div>
       <div className="mt-0.5 text-sm font-bold">{value}</div>
     </div>
   );

@@ -26,7 +26,7 @@ import { crowdHotspots, routeCrowd } from "../lib/planner";
 import { CrowdBadge, KpiCard, SectionHeading } from "./ui";
 
 const donutData = [
-  { name: "On time", value: serviceSummary.onTimePct, color: "#059669" },
+  { name: "On time", value: serviceSummary.onTimePct, color: "#1d4f91" },
   { name: "Early", value: serviceSummary.earlyPct, color: "#f59e0b" },
   { name: "Delayed", value: serviceSummary.delayedPct, color: "#f43f5e" },
 ];
@@ -50,18 +50,18 @@ export default function Analytics() {
     <div className="mx-auto max-w-6xl space-y-5 p-4 md:p-7">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-livery-600">
             <BarChart3 size={13} /> Operator view
           </div>
-          <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-ink">
             Operations analytics
           </h1>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-ink-soft">
             Network health, crowding and punctuality across 4 routes · Kolkata
           </p>
         </div>
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-600 shadow-sm">
-          <CalendarClock size={12} className="text-emerald-600" /> {today} · peak window
+        <div className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-600">
+          <CalendarClock size={12} className="text-livery-600" /> {today} · peak window
         </div>
       </div>
 
@@ -144,7 +144,7 @@ export default function Analytics() {
           icon={TrendingUp}
           title="7-day punctuality"
           subtitle="On time vs early vs delayed (%)"
-          right={<span className="rounded-lg bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-700">84% avg</span>}
+          right={<span className="rounded-lg bg-livery-50 px-2 py-1 text-[10px] font-bold text-livery-700">84% avg</span>}
         >
           <div className="h-[250px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -183,24 +183,20 @@ export default function Analytics() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-800 via-emerald-900 to-slate-950 p-5 text-white shadow-lg">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-emerald-400/20 blur-3xl"
-          />
+        <div className="relative overflow-hidden rounded-lg bg-livery-700 p-5 text-white">
           <div className="relative">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-livery-300">
                 <Sparkles size={13} /> AI crowd summary
               </span>
-              <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-emerald-100">
+              <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-livery-100">
                 auto-generated
               </span>
             </div>
             <h3 className="mt-2 text-lg font-bold leading-snug">
               Evening peak is the pressure point, led by {top.stopName}.
             </h3>
-            <p className="mt-1.5 text-[12px] leading-relaxed text-emerald-100/80">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-livery-100/80">
               {top.stopName} has the strongest crowding signal with {top.count} reports across{" "}
               {top.routes.join(", ")}. {highStops.length} stops are rated High right now, and{" "}
               {busiest[0].route.code} carries the busiest reports. Recommended action: add one
@@ -209,13 +205,13 @@ export default function Analytics() {
               crowding.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              <span className="rounded-lg bg-white/10 px-2.5 py-1 text-[10px] font-bold text-emerald-100">
+              <span className="rounded-lg bg-white/10 px-2.5 py-1 text-[10px] font-bold text-livery-100">
                 {highStops.length} high-crowd stops
               </span>
-              <span className="rounded-lg bg-white/10 px-2.5 py-1 text-[10px] font-bold text-emerald-100">
+              <span className="rounded-lg bg-white/10 px-2.5 py-1 text-[10px] font-bold text-livery-100">
                 {busiest[0].route.code} busiest route
               </span>
-              <span className="rounded-lg bg-white/10 px-2.5 py-1 text-[10px] font-bold text-emerald-100">
+              <span className="rounded-lg bg-white/10 px-2.5 py-1 text-[10px] font-bold text-livery-100">
                 peak 18:00–20:00
               </span>
             </div>
@@ -308,7 +304,7 @@ export default function Analytics() {
 
 function ChartCard({ icon: Icon, title, subtitle, right, children }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-5">
+    <div className="rounded-lg border border-slate-200 bg-white p-4 md:p-5">
       <SectionHeading
         icon={Icon}
         eyebrow={subtitle}

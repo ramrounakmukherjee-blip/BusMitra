@@ -130,7 +130,7 @@ export default function LiveMap({ initialRouteId, onAskAI }) {
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex flex-wrap items-center gap-1.5 border-b border-slate-200 bg-white px-3 py-2.5">
         <span className="mr-1 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-          <Radio size={12} className="text-emerald-600" /> Live network
+          <Radio size={12} className="text-livery-600" /> Live network
         </span>
         <button
           onClick={() => setRouteId("all")}
@@ -162,8 +162,8 @@ export default function LiveMap({ initialRouteId, onAskAI }) {
             </button>
           );
         })}
-        <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+        <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-livery-50 px-2.5 py-1 text-[10px] font-bold text-livery-700">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-livery-500" />
           {visibleFleet.length} vehicles moving
         </span>
       </div>
@@ -278,7 +278,7 @@ export default function LiveMap({ initialRouteId, onAskAI }) {
               </div>
               <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10">
                 <div
-                  className="h-full rounded-full bg-emerald-400 transition-all duration-700"
+                  className="h-full rounded-full bg-livery-400 transition-all duration-700"
                   style={{ width: `${Math.round(selected.progress * 100)}%` }}
                 />
               </div>
@@ -305,7 +305,7 @@ export default function LiveMap({ initialRouteId, onAskAI }) {
                       <li key={id} className="flex items-center gap-2 text-[11px]">
                         <span
                           className={`h-1.5 w-1.5 rounded-full ${
-                            isNext ? "bg-emerald-400" : passed ? "bg-slate-600" : "bg-slate-500"
+                            isNext ? "bg-livery-400" : passed ? "bg-slate-600" : "bg-slate-500"
                           }`}
                         />
                         <span
@@ -316,7 +316,7 @@ export default function LiveMap({ initialRouteId, onAskAI }) {
                           {getStop(id).name}
                         </span>
                         {isNext && (
-                          <span className="ml-auto rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">
+                          <span className="ml-auto rounded bg-livery-500/20 px-1.5 py-0.5 text-[9px] font-bold text-livery-300">
                             NEXT
                           </span>
                         )}
@@ -329,7 +329,7 @@ export default function LiveMap({ initialRouteId, onAskAI }) {
 
             <button
               onClick={() => onAskAI(`Is ${selectedRoute.code} crowded right now?`)}
-              className="flex w-full items-center justify-center gap-1.5 border-t border-white/10 bg-emerald-600/90 px-4 py-2.5 text-[11px] font-bold text-white transition hover:bg-emerald-600"
+              className="flex w-full items-center justify-center gap-1.5 border-t border-white/10 bg-livery-600/90 px-4 py-2.5 text-[11px] font-bold text-white transition hover:bg-livery-600"
             >
               <Sparkles size={12} /> Ask AI about this bus
             </button>
@@ -353,7 +353,7 @@ export default function LiveMap({ initialRouteId, onAskAI }) {
         </div>
 
         <div className="absolute bottom-3 right-3 z-[1000] hidden items-center gap-1 rounded-xl bg-slate-900/90 px-2.5 py-2 text-[10px] font-semibold text-slate-300 shadow-lg backdrop-blur sm:flex">
-          <MapPin size={11} className="text-emerald-400" /> {city.name} · demo GTFS
+          <MapPin size={11} className="text-livery-400" /> {city.name} · demo GTFS
         </div>
       </div>
     </div>

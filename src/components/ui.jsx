@@ -1,47 +1,50 @@
 import { CROWD_COLORS } from "../lib/planner";
 
+// Crowd level is a status, not decoration: white chip, hairline border, colored dot.
 const CROWD_STYLES = {
-  Low: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
-  Moderate: "bg-amber-50 text-amber-700 ring-amber-600/20",
-  High: "bg-rose-50 text-rose-700 ring-rose-600/20",
+  Low: "border-emerald-600/25 text-emerald-700",
+  Moderate: "border-amber-600/25 text-amber-700",
+  High: "border-rose-600/25 text-rose-700",
 };
 
 export function CrowdBadge({ level, className = "" }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${CROWD_STYLES[level] || CROWD_STYLES.Low} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded border bg-white px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${CROWD_STYLES[level] || CROWD_STYLES.Low} ${className}`}
     >
       <span
         className="h-1.5 w-1.5 rounded-full"
         style={{ background: CROWD_COLORS[level] || CROWD_COLORS.Low }}
       />
-      {level} crowd
+      {level}
     </span>
   );
 }
 
 const STATUS_STYLES = {
-  "On Time": "bg-emerald-500/15 text-emerald-300 ring-emerald-400/30",
-  Delayed: "bg-rose-500/15 text-rose-300 ring-rose-400/30",
-  Early: "bg-amber-500/15 text-amber-300 ring-amber-400/30",
+  "On Time": "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
+  Delayed: "bg-rose-50 text-rose-700 ring-rose-600/20",
+  Early: "bg-amber-50 text-amber-700 ring-amber-600/20",
 };
 
 export function StatusBadge({ status }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ring-1 ring-inset ${STATUS_STYLES[status] || STATUS_STYLES["On Time"]}`}
+      className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ring-1 ring-inset ${STATUS_STYLES[status] || STATUS_STYLES["On Time"]}`}
     >
       {status}
     </span>
   );
 }
 
+// A signboard-style route plate: white plate, framed in the route colour.
 export function RouteChip({ code, color, className = "" }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-700 ${className}`}
+      className={`route-plate ${className}`}
+      style={color ? { borderColor: color, color } : undefined}
     >
-      <span className="h-2 w-2 rounded-full" style={{ background: color }} />
+      <span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} />
       {code}
     </span>
   );
@@ -49,39 +52,40 @@ export function RouteChip({ code, color, className = "" }) {
 
 export function SectionHeading({ icon: Icon, eyebrow, title, right }) {
   return (
-    <div className="flex items-end justify-between gap-3">
+    <div className="flex items-end justify-between gap-3 border-b border-slate-200 pb-2">
       <div>
-        <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-          {Icon ? <Icon size={13} /> : null}
+        <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-livery-600">
+          {Icon ? <Icon size={12} /> : null}
           {eyebrow}
         </div>
-        <h2 className="mt-0.5 text-lg font-bold tracking-tight text-slate-900">{title}</h2>
+        <h2 className="mt-0.5 text-base font-bold tracking-tight text-ink">{title}</h2>
       </div>
       {right}
     </div>
   );
 }
 
-export function KpiCard({ icon: Icon, label, value, sub, tone = "emerald" }) {
+export function KpiCard({ icon: Icon, label, value, sub, tone = "livery" }) {
   const tones = {
+    livery: "bg-livery-50 text-livery-600",
     emerald: "bg-emerald-50 text-emerald-700",
-    blue: "bg-blue-50 text-blue-700",
+    blue: "bg-livery-50 text-livery-600",
     amber: "bg-amber-50 text-amber-700",
     rose: "bg-rose-50 text-rose-700",
-    slate: "bg-slate-100 text-slate-700",
+    slate: "bg-slate-100 text-slate-600",
   };
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="rounded-lg border border-slate-200 bg-white p-3.5">
       <div className="flex items-center justify-between">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+        <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-soft">
           {label}
         </span>
-        <span className={`flex h-8 w-8 items-center justify-center rounded-xl ${tones[tone]}`}>
-          <Icon size={15} />
+        <span className={`flex h-7 w-7 items-center justify-center rounded-md ${tones[tone] || tones.livery}`}>
+          <Icon size={14} />
         </span>
       </div>
-      <div className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">{value}</div>
-      {sub ? <div className="mt-0.5 text-[11px] text-slate-500">{sub}</div> : null}
+      <div className="mt-2 text-2xl font-extrabold tabular-nums tracking-tight text-ink">{value}</div>
+      {sub ? <div className="mt-0.5 text-[11px] text-ink-soft">{sub}</div> : null}
     </div>
   );
 }

@@ -75,7 +75,7 @@ export default function AIAssistant({ seed }) {
     <div className="flex h-full min-h-0 flex-col bg-slate-50">
       <div className="shrink-0 border-b border-slate-200 bg-white px-4 py-3 md:px-6">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/25">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-livery-600 text-white">
             <Sparkles size={19} />
           </div>
           <div className="min-w-0 flex-1">
@@ -96,7 +96,7 @@ export default function AIAssistant({ seed }) {
                 onClick={() => changeLang(l.code)}
                 className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                   lang === l.code
-                    ? "bg-emerald-600 text-white shadow-sm"
+                    ? "bg-livery-600 text-white shadow-sm"
                     : "text-slate-500 hover:bg-white hover:text-slate-800"
                 }`}
               >
@@ -112,13 +112,13 @@ export default function AIAssistant({ seed }) {
           {messages.map((m, i) =>
             m.role === "user" ? (
               <div key={i} className="fade-up flex justify-end">
-                <div className="max-w-[85%] rounded-2xl rounded-br-md bg-emerald-600 px-4 py-2.5 text-[13px] font-medium text-white shadow-sm shadow-emerald-600/20">
+                <div className="max-w-[85%] rounded-2xl rounded-br-md bg-livery-600 px-4 py-2.5 text-[13px] font-medium text-white">
                   {m.text}
                 </div>
               </div>
             ) : (
               <div key={i} className="fade-up flex items-start gap-2.5">
-                <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-livery-100 text-livery-700">
                   <Sparkles size={14} />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -136,7 +136,7 @@ export default function AIAssistant({ seed }) {
 
           {busy && (
             <div className="flex items-start gap-2.5">
-              <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+              <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-livery-100 text-livery-700">
                 <Sparkles size={14} />
               </div>
               <div className="flex items-center gap-1 rounded-2xl rounded-tl-md border border-slate-200 bg-white px-4 py-3.5 shadow-sm">
@@ -161,7 +161,7 @@ export default function AIAssistant({ seed }) {
                 key={q.label}
                 onClick={() => send(q.query)}
                 disabled={busy}
-                className="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-600 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 disabled:opacity-50"
+                className="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-600 transition hover:border-livery-300 hover:bg-livery-50 hover:text-livery-800 disabled:opacity-50"
               >
                 {q.label}
               </button>
@@ -179,7 +179,7 @@ export default function AIAssistant({ seed }) {
                   }
                 }}
                 placeholder="Ask about routes, transfers, crowding or fares…"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 pr-10 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:bg-white focus:ring-2 focus:ring-emerald-500/15"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 pr-10 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-livery-400 focus:bg-white focus:ring-2 focus:ring-livery-500/15"
               />
               <span className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 items-center gap-1 text-[10px] text-slate-400 sm:flex">
                 <CornerDownLeft size={10} /> Enter
@@ -188,7 +188,7 @@ export default function AIAssistant({ seed }) {
             <button
               onClick={() => send()}
               disabled={!input.trim() || busy}
-              className="flex h-[42px] w-[42px] items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm shadow-emerald-600/30 transition hover:bg-emerald-700 disabled:opacity-40"
+              className="flex h-[42px] w-[42px] items-center justify-center rounded-xl bg-livery-600 text-white transition hover:bg-livery-700 disabled:opacity-40"
               aria-label="Send message"
             >
               <Send size={16} />

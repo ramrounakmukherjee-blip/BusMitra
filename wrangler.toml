@@ -5,4 +5,4 @@ pages_build_output_dir = "./dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "transit-db"
-database_id = "YOUR_DATABASE_ID_HERE"
+database_id = "97fb6b3d-d426-40b0-ac33-b8a7b234a2b2"

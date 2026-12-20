@@ -43,10 +43,18 @@ the previous leg's actual last frame, which is what makes the seams invisible.
 
 | # | Prompt file | Start frame | Save as | Status |
 |---|---|---|---|---|
-| 1 | `prompts/leg-01-stop.txt` | `out/still-01-stop.png` | `out/leg-01-stop.mp4` | pending |
-| 2 | `prompts/leg-02-ride.txt` | LAST frame of `out/leg-01-stop.mp4` (I extract it) | `out/leg-02-ride.mp4` | pending |
-| 3 | `prompts/leg-03-control.txt` | LAST frame of `out/leg-02-ride.mp4` (I extract it) | `out/leg-03-control.mp4` | pending |
-| 4 | `prompts/leg-04-city.txt` | LAST frame of `out/leg-03-control.mp4` (I extract it) | `out/leg-04-city.mp4` | pending |
+| 1 | `prompts/leg-01-stop.txt` | `public/scroll/still-01-stop.jpg` | `out/leg-01-stop.mp4` | motion leg rendered → `public/scroll/vid/leg-01-stop.mp4` |
+| 2 | `prompts/leg-02-ride.txt` | LAST frame of `out/leg-01-stop.mp4` (I extract it) | `out/leg-02-ride.mp4` | motion leg rendered → `public/scroll/vid/leg-02-ride.mp4` |
+| 3 | `prompts/leg-03-control.txt` | LAST frame of `out/leg-02-ride.mp4` (I extract it) | `out/leg-03-control.mp4` | motion leg rendered → `public/scroll/vid/leg-03-control.mp4` |
+| 4 | `prompts/leg-04-city.txt` | LAST frame of `out/leg-03-control.mp4` (I extract it) | `out/leg-04-city.mp4` | motion leg rendered → `public/scroll/vid/leg-04-city.mp4` |
+
+AI video generation is still blocked (OpenCode balance empty; Gemini free tier allows
+0 requests/day for `gemini-omni-1.2-flash`). The current legs are ffmpeg camera-motion
+renders from the stills (`film.mjs motion`): 8 s, 30 fps, 1080p, smoothstep-eased
+push-in / left drift / right drift / pull-out matching each section's `pan`. Each also
+has a 720p `-m.mp4` phone variant wired as `clipMobile` in `ScrollFilm.jsx`.
+To swap in true AI camera legs later, drop the rendered mp4s in `out/` and run `encode`
++ `encode-mobile`.
 
 Tell me when a leg lands; I extract its last frame (needs ffmpeg) and hand you the exact
 PNG for the next one. A clip that ignored its start frame can't hold a seam — re-render it
@@ -54,7 +62,15 @@ rather than chaining on.
 
 ## After the assets are in
 
-1. I install ffmpeg, validate every file (aspect, duration, frame 0 vs conditioning frame).
-2. I encode for scrubbing: native res, crf 20, `-g 8`, no audio, +faststart → `public/scroll/`.
-3. Stills become the section posters (`public/scroll/still-*.png`).
+ffmpeg 9.1 is installed per-user (`%LOCALAPPDATA%\ffmpeg\...\bin`) and `film.mjs` wraps it:
+
+```
+node scroll-film/film.mjs probe scroll-film/out/leg-01-stop.mp4      # aspect, fps, duration
+node scroll-film/film.mjs lastframe scroll-film/out/leg-01-stop.mp4  # start frame for leg 2
+node scroll-film/film.mjs encode                                     # all legs -> public/scroll/vid/
+```
+
+1. Validate every file (aspect, duration, frame 0 vs conditioning frame).
+2. Encode for scrubbing (native res, crf 20, `-g 8`, no audio, +faststart → `public/scroll/vid/`).
+3. Stills are the section posters (`public/scroll/still-*.jpg`).
 4. QA: seam screenshots, `video.seekable`, reduced-motion fallback.
