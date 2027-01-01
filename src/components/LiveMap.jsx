@@ -22,7 +22,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { city, stops } from "../data/transitData";
+import { city, routes, stops } from "../data/transitData";
 import {
   CROWD_COLORS,
   getRoute,
@@ -142,8 +142,8 @@ export default function LiveMap({ initialRouteId, onAskAI }) {
         >
           All routes
         </button>
-        {["R1", "R2", "R3", "R4"].map((id) => {
-          const r = getRoute(id);
+        {routes.map((r) => {
+          const id = r.id;
           const active = routeId === id;
           return (
             <button
@@ -181,8 +181,8 @@ export default function LiveMap({ initialRouteId, onAskAI }) {
           />
           <FitRoute routeId={routeId} />
 
-          {["R1", "R2", "R3", "R4"].map((id) => {
-            const route = getRoute(id);
+          {routes.map((route) => {
+            const id = route.id;
             const isSelected = routeId === id;
             const isMuted = routeId !== "all" && !isSelected;
             return (
@@ -200,9 +200,7 @@ export default function LiveMap({ initialRouteId, onAskAI }) {
 
           {stops.map((s) => {
             const level = stopCrowd(s.id);
-            const serving = ["R1", "R2", "R3", "R4"]
-              .map(getRoute)
-              .filter((r) => r.stopIds.includes(s.id));
+            const serving = routes.filter((r) => r.stopIds.includes(s.id));
             return (
               <CircleMarker
                 key={s.id}

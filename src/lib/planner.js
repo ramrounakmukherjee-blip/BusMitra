@@ -308,13 +308,17 @@ export function vehicleNextStop(vehicle) {
 
 export function tickVehicle(vehicle) {
   const route = getRoute(vehicle.routeId);
-  const delta = 0.006 + Math.random() * 0.005;
+  // Faster buses advance a little quicker, with per-tick jitter so the
+  // fleet spreads out organically instead of moving in lockstep.
+  const delta = (0.0036 + vehicle.speed / 6200) * (0.85 + Math.random() * 0.3);
   const drift = Math.round((Math.random() - 0.5) * 2);
+  const roll = Math.random();
+  const delayStep = roll < 0.08 ? 1 : roll < 0.14 ? -1 : 0;
   return {
     ...vehicle,
     progress: (vehicle.progress + delta) % 1,
     speed: Math.min(45, Math.max(12, vehicle.speed + drift)),
-    delayMinutes: Math.max(-2, Math.min(12, vehicle.delayMinutes + (Math.random() < 0.15 ? 1 : 0))),
+    delayMinutes: Math.max(-2, Math.min(12, vehicle.delayMinutes + delayStep)),
     crowd: route ? routeCrowd(route.id).level : vehicle.crowd,
   };
 }

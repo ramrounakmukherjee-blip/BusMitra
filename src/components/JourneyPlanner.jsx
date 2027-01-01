@@ -12,7 +12,7 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
-import { city, routes, stops } from "../data/transitData";
+import { city, routes, stops, vehicles } from "../data/transitData";
 import {
   formatDuration,
   formatTime,
@@ -88,7 +88,7 @@ export default function JourneyPlanner({ onOpenMap, onAskAI }) {
             <div className="hidden rounded-md border border-white/20 bg-livery-800/60 px-3.5 py-2.5 text-[11px] sm:block">
               <div className="font-semibold uppercase tracking-wider text-livery-200">Service window</div>
               <div className="font-mono text-lg font-bold leading-tight">05:30 – 23:15</div>
-              <div className="text-livery-200/80">6 vehicles active</div>
+              <div className="text-livery-200/80">{vehicles.length} vehicles active</div>
             </div>
           </div>
 

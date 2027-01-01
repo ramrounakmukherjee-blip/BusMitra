@@ -64,12 +64,41 @@ export const routes = [
 ];
 
 export const vehicles = [
+  // R1 · AC-12 (AC Bus) — 7 services
   { id: "WB-04A-4821", routeId: "R1", progress: 0.18, speed: 32, delayMinutes: 0, crowd: "Moderate", type: "AC Bus" },
   { id: "WB-04B-1190", routeId: "R1", progress: 0.62, speed: 27, delayMinutes: 4, crowd: "High", type: "AC Bus" },
+  { id: "WB-04C-7745", routeId: "R1", progress: 0.05, speed: 35, delayMinutes: 0, crowd: "Low", type: "AC Bus" },
+  { id: "WB-04D-2283", routeId: "R1", progress: 0.33, speed: 29, delayMinutes: 2, crowd: "Moderate", type: "AC Bus" },
+  { id: "WB-04E-9016", routeId: "R1", progress: 0.47, speed: 31, delayMinutes: 1, crowd: "Moderate", type: "AC Bus" },
+  { id: "WB-04F-3562", routeId: "R1", progress: 0.76, speed: 26, delayMinutes: 5, crowd: "High", type: "AC Bus" },
+  { id: "WB-04G-6094", routeId: "R1", progress: 0.90, speed: 33, delayMinutes: -1, crowd: "Low", type: "AC Bus" },
+
+  // R2 · S-7 (City Bus) — 7 services
   { id: "WB-07C-3305", routeId: "R2", progress: 0.31, speed: 24, delayMinutes: 2, crowd: "High", type: "City Bus" },
   { id: "WB-07D-8842", routeId: "R2", progress: 0.78, speed: 36, delayMinutes: -1, crowd: "Moderate", type: "City Bus" },
+  { id: "WB-07E-1458", routeId: "R2", progress: 0.07, speed: 30, delayMinutes: 0, crowd: "Low", type: "City Bus" },
+  { id: "WB-07F-5173", routeId: "R2", progress: 0.20, speed: 28, delayMinutes: 1, crowd: "Low", type: "City Bus" },
+  { id: "WB-07G-9620", routeId: "R2", progress: 0.46, speed: 25, delayMinutes: 3, crowd: "Moderate", type: "City Bus" },
+  { id: "WB-07H-4091", routeId: "R2", progress: 0.61, speed: 33, delayMinutes: 0, crowd: "Moderate", type: "City Bus" },
+  { id: "WB-07J-2386", routeId: "R2", progress: 0.91, speed: 29, delayMinutes: 6, crowd: "High", type: "City Bus" },
+
+  // R3 · M-3 (Metro feeder) — 7 services
   { id: "WB-11E-2047", routeId: "R3", progress: 0.45, speed: 30, delayMinutes: 0, crowd: "Low", type: "Metro feeder" },
+  { id: "WB-11F-7358", routeId: "R3", progress: 0.05, speed: 26, delayMinutes: 1, crowd: "Low", type: "Metro feeder" },
+  { id: "WB-11G-1892", routeId: "R3", progress: 0.18, speed: 32, delayMinutes: 0, crowd: "Low", type: "Metro feeder" },
+  { id: "WB-11H-6407", routeId: "R3", progress: 0.30, speed: 28, delayMinutes: 2, crowd: "Moderate", type: "Metro feeder" },
+  { id: "WB-11J-4729", routeId: "R3", progress: 0.59, speed: 31, delayMinutes: 0, crowd: "Low", type: "Metro feeder" },
+  { id: "WB-11K-8530", routeId: "R3", progress: 0.73, speed: 27, delayMinutes: 4, crowd: "Moderate", type: "Metro feeder" },
+  { id: "WB-11L-3164", routeId: "R3", progress: 0.88, speed: 34, delayMinutes: -1, crowd: "Low", type: "Metro feeder" },
+
+  // R4 · WB-15 (City Bus) — 7 services
   { id: "WB-15F-6714", routeId: "R4", progress: 0.09, speed: 21, delayMinutes: 7, crowd: "Moderate", type: "City Bus" },
+  { id: "WB-15G-5208", routeId: "R4", progress: 0.23, speed: 29, delayMinutes: 1, crowd: "Low", type: "City Bus" },
+  { id: "WB-15H-9471", routeId: "R4", progress: 0.37, speed: 26, delayMinutes: 2, crowd: "Moderate", type: "City Bus" },
+  { id: "WB-15J-1635", routeId: "R4", progress: 0.51, speed: 31, delayMinutes: 0, crowd: "Moderate", type: "City Bus" },
+  { id: "WB-15K-7820", routeId: "R4", progress: 0.65, speed: 24, delayMinutes: 3, crowd: "High", type: "City Bus" },
+  { id: "WB-15L-4096", routeId: "R4", progress: 0.79, speed: 30, delayMinutes: 0, crowd: "Moderate", type: "City Bus" },
+  { id: "WB-15M-2517", routeId: "R4", progress: 0.93, speed: 28, delayMinutes: 5, crowd: "Low", type: "City Bus" },
 ];
 
 export const crowdReports = [
@@ -94,8 +123,8 @@ export const punctualityWeek = [
 ];
 
 export const serviceSummary = {
-  activeVehicles: 6,
-  scheduledTrips: 128,
+  activeVehicles: vehicles.length,
+  scheduledTrips: 176,
   onTimePct: 84,
   earlyPct: 5,
   delayedPct: 11,

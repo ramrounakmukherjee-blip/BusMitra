@@ -57,7 +57,7 @@ export default function Analytics() {
             Operations analytics
           </h1>
           <p className="mt-0.5 text-xs text-ink-soft">
-            Network health, crowding and punctuality across 4 routes · Kolkata
+            Network health, crowding and punctuality across {routes.length} routes · Kolkata
           </p>
         </div>
         <div className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-600">
@@ -70,7 +70,7 @@ export default function Analytics() {
           icon={Bus}
           label="Active services"
           value={vehicles.length}
-          sub="4 routes · live simulation"
+          sub={`${routes.length} routes · live simulation`}
           tone="emerald"
         />
         <KpiCard
